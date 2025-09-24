@@ -1,0 +1,325 @@
+/* Global Styles & Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* --- FIX: This class is now used by the React component to hide the cursor ONLY during the simulation --- */
+.hide-cursor {
+  cursor: none !important;
+}
+
+/* --- Custom Cursor for General Site Navigation --- */
+.custom-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff4444;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 10px #ff4444;
+}
+
+.cursor-dot::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #ffa500;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  /* Using the upgraded flicker animation for a better effect */
+  animation: flicker 1s ease-in-out infinite alternate;
+}
+
+.custom-cursor.hovering .cursor-dot {
+  transform: scale(1.5);
+  background: #ff7a00;
+  box-shadow: 0 0 15px #ff7a00;
+}
+
+/* --- General UI & Component Styles --- */
+
+/* Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Background Particles */
+.fire-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fire-particles::before,
+.fire-particles::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ff4444;
+  border-radius: 50%;
+  animation: sparkle 3s infinite;
+}
+
+.fire-particles::before { top: 20%; left: 20%; animation-delay: 0s; }
+.fire-particles::after { top: 70%; right: 30%; animation-delay: 1.5s; }
+
+.floating-sparks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.floating-sparks::before,
+.floating-sparks::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffa500;
+  border-radius: 50%;
+  animation: float 4s infinite ease-in-out;
+}
+
+.floating-sparks::before { top: 60%; left: 80%; animation-delay: 0.5s; }
+.floating-sparks::after { top: 30%; left: 10%; animation-delay: 2s; }
+
+/* Buttons */
+.fire-button {
+  position: relative;
+  overflow: hidden;
+}
+.fire-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.8s;
+}
+.fire-button:hover::before { left: 100%; }
+
+.glass-button {
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.glass-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 68, 68, 0.1), transparent);
+  transition: left 0.6s;
+}
+.glass-button:hover::before { left: 100%; }
+
+/* Vision and Mission Specific Animations */
+.vision-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 68, 68, 0.1) 0%, transparent 50%);
+  animation: visionGlow 4s ease-in-out infinite alternate;
+}
+
+.mission-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 68, 68, 0.1), transparent, rgba(255, 122, 0, 0.1), transparent);
+  animation: rotate 10s linear infinite;
+}
+
+/* --- Interactive Animation Styles (For FireInteractive.tsx) --- */
+
+/* Building */
+.building-facade {
+  background: linear-gradient(to top, #2d3748, #4a5568);
+  box-shadow: inset 0 10px 30px rgba(0,0,0,0.4);
+}
+.building-window {
+  background: #1a202c;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+.building-window::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255,165,0,0.4) 0%, rgba(255,215,0,0.2) 100%);
+  opacity: 0.6;
+}
+
+/* Fire */
+.fire-container {
+  position: absolute;
+  filter: blur(1px) contrast(2);
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+.fire-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffae42; /* Saffron */
+  animation: flicker 1s ease-in-out infinite alternate;
+  box-shadow: 0 0 10px #ffae42, 0 0 20px #ffae42, 0 0 30px #ff4500, 0 0 40px #d40000;
+}
+.fire-container::after { /* Smoke */
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: rgba(20, 20, 20, 0.5);
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: smoke-drift 4s ease-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Spray */
+.spray-burst-particle {
+  position: absolute;
+  background: #e2e8f0;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  animation: spray-particle-burst 0.7s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+}
+
+/* UI for Interactive Game */
+.start-button {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4), inset 0 2px 2px rgba(255,255,255,0.2);
+}
+.start-button svg {
+  animation: pulse-glow 2s infinite ease-in-out;
+  border-radius: 50%;
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+.animate-pop-in {
+  animation: pop-in 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); opacity: 1; }
+  50% { transform: scale(1.1, 0.9) rotate(1deg); opacity: 0.8; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+  25% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+  50% { transform: translateY(-40px) translateX(-10px); opacity: 0.7; }
+  75% { transform: translateY(-20px) translateX(5px); opacity: 0.9; }
+}
+
+@keyframes visionGlow {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes smoke-drift {
+  0% { transform: translateY(0) scale(1); opacity: 0.2; }
+  100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+}
+
+@keyframes spray-particle-burst {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px 5px rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 0 30px 10px rgba(255, 107, 107, 0.7); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .custom-cursor {
+    display: none;
+  }
+  
+  /* --- FIX: Removed the global cursor: none for mobile, which is correct --- */
+  * {
+    cursor: auto !important;
+  }
+}
+/* Add this rule to hide the general cursor during the game */
+body.game-active .custom-cursor {
+  display: none !important;
+} 
+/* Custom Scrollbar for Portfolio List */
+.portfolio-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.portfolio-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portfolio-list::-webkit-scrollbar-thumb {
+  background-color: #4b5563; /* dark:bg-gray-600 */
+  border-radius: 20px;
+  border: 2px solid #f3f4f6; /* dark:border-gray-100 */
+}
+
+.dark .portfolio-list::-webkit-scrollbar-thumb {
+  background-color: #4b5563;
+  border: 2px solid #111827; /* border-gray-900 */
+}
